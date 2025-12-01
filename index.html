@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTU Library: Pedagogical Prompt Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ntu: {
+                            blue: '#181c62',
+                            red: '#d71440',
+                            gold: '#c6a87c',
+                            teal: '#0f766e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            padding: 40px;
+        }
+        
+        .slide-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            transform-origin: top center;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        /* FLIP CARD MECHANICS */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            transform-origin: center;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        .flip-card-front {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            z-index: 2;
+        }
+
+        .flip-card-back {
+            background-color: #f8fafc;
+            transform: rotateY(180deg);
+            border: 2px solid #181c62;
+            z-index: 1;
+        }
+
+        .flip-card-front.dark {
+            background-color: #181c62;
+            color: white;
+            border: none;
+        }
+        
+        .flip-card-back.dark {
+            background-color: #1e293b;
+            color: white;
+            border: 2px solid #c6a87c;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #181c62 0%, #0f172a 100%);
+        }
+
+        .pattern-grid {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* Custom Scrollbar for Flip Cards */
+        .flip-card-back::-webkit-scrollbar {
+            width: 4px;
+        }
+        .flip-card-back::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        
+        /* Content padding helper */
+        .card-content { padding: 24px; }
+    </style>
+</head>
+<body>
+
+<div class="slide-wrapper">
+
+    <!-- Slide 1: Title -->
+    <div class="slide rounded-3xl overflow-hidden">
+        <div class="absolute inset-0 gradient-bg">
+            <!-- Abstract Node Background -->
+             <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                  alt="Digital Network Background" 
+                  class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center px-24">
+            <div class="inline-flex items-center gap-3 mb-8">
+                <span class="bg-ntu-red/90 text-white px-4 py-1 rounded-full text-sm font-bold tracking-wider border border-white/20">NTU LIBRARY</span>
+                <span class="text-slate-300 text-sm uppercase tracking-widest">Digital Literacy Series</span>
+            </div>
+            <h1 class="font-serif text-7xl font-black text-white leading-tight mb-6 drop-shadow-lg">
+                Pedagogical<br>
+                <span class="text-ntu-gold">Prompt Engineering</span>
+            </h1>
+            <p class="text-slate-200 text-2xl font-light max-w-2xl leading-relaxed drop-shadow-md">
+                Moving from "Magic Button" to "Cognitive Scaffold": A guided inquiry approach for university research.
+            </p>
+            
+            <div class="mt-16 flex gap-8 items-center">
+                <div class="flex -space-x-4">
+                     <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-ntu-blue font-bold border-4 border-ntu-blue shadow-lg">AI</div>
+                     <div class="w-12 h-12 rounded-full bg-ntu-red flex items-center justify-center text-white font-bold border-4 border-ntu-blue shadow-lg">CC</div>
+                </div>
+                <div class="text-white/90 text-sm font-medium">
+                    Facilitated by NTU Library<br>
+                    <span class="opacity-70 font-normal">Empowering DC4 AI Literacy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Hidden Cost -->
+    <div class="slide p-16 bg-slate-50 pattern-grid">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-ntu-blue font-serif text-4xl font-bold">The Hidden Cost of "Shortcuts"</h2>
+            <span class="text-sm text-slate-500 flex items-center gap-2"><i class="fa-solid fa-hand-pointer animate-bounce"></i> Click cards to reveal</span>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-8 h-[500px]">
+            <!-- Card 1 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-content">
+                        <div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-2xl mb-6"><i class="fa-solid fa-chart-line"></i></div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">The Anxiety "Dip"</h3>
+                            <p class="text-slate-600 leading-relaxed">Students don't cheat because they are lazy; they cheat because research is <em>emotional</em>. When confusion peaks, they use AI to escape.</p>
+                        </div>
+                        <div class="text-right text-ntu-red text-sm font-bold mt-4">See Kuhlthau's ISP <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                    </div>
+                    <div class="flip-card-back card-content">
+                        <h4 class="text-ntu-blue font-bold mb-4 border-b border-slate-200 pb-2">Kuhlthau's ISP Model</h4>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex gap-2"><span class="font-bold text-slate-400">1.</span> <span><strong>Initiation:</strong> Uncertainty</span></li>
+                            <li class="flex gap-2"><span class="font-bold text-slate-400">2.</span> <span><strong>Selection:</strong> Optimism</span></li>
+                            <li class="flex gap-2 bg-red-50 p-1 -mx-1 rounded"><span class="font-bold text-red-500">3.</span> <span class="font-bold text-red-600">Exploration (The Dip): Confusion</span></li>
+                            <li class="flex gap-2"><span class="font-bold text-slate-400">4.</span> <span><strong>Formulation:</strong> Clarity</span></li>
+                            <li class="flex gap-2"><span class="font-bold text-slate-400">5.</span> <span><strong>Collection:</strong> Confidence</span></li>
+                            <li class="flex gap-2"><span class="font-bold text-slate-400">6.</span> <span><strong>Presentation:</strong> Relief</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-content">
+                        <div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6"><i class="fa-solid fa-brain"></i></div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Intellectual Offloading</h3>
+                            <p class="text-slate-600 leading-relaxed"><em>"Write me an outline."</em><br>When students ask AI to structure their thoughts, they bypass the critical skill of synthesis.</p>
+                        </div>
+                        <div class="text-right text-purple-600 text-sm font-bold mt-4">The 4 Traps <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                    </div>
+                    <div class="flip-card-back card-content">
+                        <h4 class="text-purple-800 font-bold mb-4 border-b border-slate-200 pb-2">Common Student Traps</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 bg-white rounded shadow-sm border border-slate-100">
+                                <strong class="text-purple-700 block">1. The Idea Vendor</strong>
+                                <span class="text-slate-500 text-xs">"Give me 3 arguments..." (No Brainstorming)</span>
+                            </div>
+                            <div class="p-3 bg-white rounded shadow-sm border border-slate-100">
+                                <strong class="text-purple-700 block">2. The Synthesis Bypass</strong>
+                                <span class="text-slate-500 text-xs">"Connect Idea A & B..." (No Logic)</span>
+                            </div>
+                            <div class="p-3 bg-white rounded shadow-sm border border-slate-100">
+                                <strong class="text-purple-700 block">3. The Structural Crutch</strong>
+                                <span class="text-slate-500 text-xs">"Write an outline..." (No Organizing)</span>
+                            </div>
+                            <div class="p-3 bg-white rounded shadow-sm border border-slate-100">
+                                <strong class="text-purple-700 block">4. The Voice Lift</strong>
+                                <span class="text-slate-500 text-xs">"Make this sound smart..." (No Voice)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-content">
+                        <div>
+                            <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-ntu-red text-2xl mb-6"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">The Verification Gap</h3>
+                            <p class="text-slate-600 leading-relaxed">Using AI for facts creates <strong>more work</strong>. Students trade "writing time" for "hallucination checking time."</p>
+                        </div>
+                        <div class="mt-auto">
+                             <div class="py-2 px-4 bg-red-50 text-ntu-red text-sm font-bold rounded-lg inline-block mb-4">
+                                The "Hidden Tax" of AI
+                            </div>
+                            <div class="text-right text-ntu-red text-sm font-bold">The Hybrid Solution <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                        </div>
+                    </div>
+                     <div class="flip-card-back card-content">
+                        <h4 class="text-red-800 font-bold mb-4 border-b border-slate-200 pb-2">Triangulation Strategy</h4>
+                        <div class="flex flex-col gap-4 h-full justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-slate-300 mb-1"><i class="fa-solid fa-robot"></i></div>
+                                <strong class="block text-slate-800">Generative AI</strong>
+                                <span class="text-xs text-slate-500">Syntax & Keywords</span>
+                            </div>
+                            <div class="text-center font-bold text-slate-300 text-lg">+</div>
+                            <div class="text-center">
+                                <div class="text-4xl text-ntu-blue mb-1"><i class="fa-solid fa-building-columns"></i></div>
+                                <strong class="block text-ntu-blue">Library Databases</strong>
+                                <span class="text-xs text-slate-500">Truth & Verification</span>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg text-green-800 text-xs text-center mt-2">
+                                <strong>Outcome:</strong> Use AI to build the search string, use Library to find the paper.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Frameworks -->
+    <div class="slide p-16 bg-white">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-ntu-blue font-serif text-4xl font-bold">Theoretical Grounding</h2>
+                <p class="text-slate-500 mt-2 text-lg">Bridging Library Science with Future Tech</p>
+            </div>
+            <span class="text-sm text-slate-500 flex items-center gap-2"><i class="fa-solid fa-hand-pointer animate-bounce"></i> Click to flip</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-12 h-[450px]">
+            <!-- NTU Framework (Flip Card) -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <!-- Front -->
+                    <div class="flip-card-front dark rounded-3xl p-10 flex flex-col justify-center overflow-hidden relative">
+                        <div class="absolute right-[-20px] top-[-20px] w-32 h-32 bg-ntu-red rounded-full blur-3xl opacity-50"></div>
+                        <div class="relative z-10">
+                            <div class="uppercase text-sm font-bold tracking-widest text-ntu-gold mb-4">NTU Digital Literacy</div>
+                            <h3 class="text-3xl font-bold mb-6 text-white">DC4 AI Literacy</h3>
+                            <p class="text-xl font-light opacity-90 italic mb-6 text-slate-200">
+                                "Develop, select and apply AI... to enhance efficiency and produce optimised outcomes."
+                            </p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 border border-white/30 rounded-full text-xs">Select</span>
+                                <span class="px-3 py-1 border border-white/30 rounded-full text-xs">Apply</span>
+                                <span class="px-3 py-1 border border-white/30 rounded-full text-xs">Optimise</span>
+                            </div>
+                             <div class="text-right text-ntu-gold text-sm font-bold mt-6">Why it matters <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                        </div>
+                    </div>
+                    <!-- Back -->
+                    <div class="flip-card-back dark rounded-3xl p-10 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-6 text-ntu-gold">Moving from Passive to Active</h3>
+                        <p class="text-lg text-slate-300 mb-4">This competency shifts students from being passive consumers of technology to active architects of their own learning.</p>
+                        <ul class="space-y-2 text-sm text-white">
+                            <li class="flex gap-2 items-start"><i class="fa-solid fa-check text-green-400 mt-1"></i> <span><strong>Critique:</strong> Understanding tool limitations.</span></li>
+                            <li class="flex gap-2 items-start"><i class="fa-solid fa-check text-green-400 mt-1"></i> <span><strong>Select:</strong> Choosing the right tool (AI vs. DB).</span></li>
+                            <li class="flex gap-2 items-start"><i class="fa-solid fa-check text-green-400 mt-1"></i> <span><strong>Optimise:</strong> Iterative improvement.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kuhlthau (Flip Card) -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <!-- Front -->
+                    <div class="flip-card-front bg-slate-50 border border-slate-200 text-ntu-blue rounded-3xl p-10 flex flex-col justify-center relative">
+                        <div class="relative z-10">
+                            <div class="uppercase text-sm font-bold tracking-widest text-slate-400 mb-4">Library Science</div>
+                            <h3 class="text-3xl font-bold mb-6">Kuhlthau's ISP Model</h3>
+                            <p class="text-lg text-slate-600 mb-6">
+                                Research is an <strong>emotional journey</strong>. We use AI to navigate the "Dip" (Confusion/Frustration) without removing the cognitive work.
+                            </p>
+                             <div class="text-right text-ntu-blue text-sm font-bold mt-6">The "Dip" Strategy <i class="fa-solid fa-arrow-right ml-1"></i></div>
+                        </div>
+                    </div>
+                    <!-- Back -->
+                    <div class="flip-card-back bg-white border-2 border-ntu-blue rounded-3xl p-10 flex flex-col justify-center">
+                         <h3 class="text-2xl font-bold mb-6 text-ntu-blue">Emotional Regulation</h3>
+                        <p class="text-lg text-slate-600 mb-4">Students often mistake the "dip" in confidence for personal failure. </p>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mb-4">
+                            <strong class="block text-blue-800 mb-1">The Goal:</strong>
+                            <span class="text-blue-900 text-sm">Validating this stage reduces anxiety and the urge to "panic cheat" with AI tools.</span>
+                        </div>
+                        <p class="text-sm text-slate-500">By normalizing frustration, we empower them to use AI as a ladder out of the hole, not a teleport button.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Core Philosophy (Fixed Image) -->
+    <div class="slide bg-ntu-blue flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+             <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover mix-blend-overlay">
+        </div>
+
+        <div class="relative z-10 text-center max-w-5xl w-full px-12">
+            <div class="inline-block bg-ntu-red text-white px-6 py-2 rounded-full font-bold mb-8 shadow-lg">CORE PHILOSOPHY</div>
+            <h2 class="text-white text-7xl font-serif font-bold leading-tight mb-12">
+                AI for <span class="text-slate-400">Blocks</span>,<br>
+                Students for <span class="text-ntu-gold">Weaving</span>.
+            </h2>
+            
+            <div class="grid grid-cols-2 gap-12 text-left h-[200px]">
+                <!-- Blocks -->
+                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front dark bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20" style="border-radius: 16px;">
+                            <h3 class="text-white text-xl font-bold mb-2"><i class="fa-solid fa-cube mr-2"></i> The Blocks (AI)</h3>
+                            <p class="text-slate-300 text-lg">Definitions, summaries, syntax, structure, counter-arguments.</p>
+                            <div class="mt-auto text-right text-white/50 text-sm"><i class="fa-solid fa-rotate"></i> Flip</div>
+                        </div>
+                        <div class="flip-card-back dark bg-slate-800 p-8 rounded-2xl border border-white/20" style="border-radius: 16px;">
+                             <h4 class="text-white font-bold mb-2">AI builds the scaffolding.</h4>
+                             <p class="text-slate-400 text-sm">Use it for: Explaining concepts, Formatting citations, Generating counter-arguments.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weaving -->
+                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front dark bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-ntu-gold/50" style="border-radius: 16px;">
+                            <h3 class="text-ntu-gold text-xl font-bold mb-2"><i class="fa-solid fa-layer-group mr-2"></i> The Weaving (Student)</h3>
+                            <p class="text-slate-300 text-lg">Synthesis, critical analysis, judgment, meaning-making.</p>
+                             <div class="mt-auto text-right text-ntu-gold/50 text-sm"><i class="fa-solid fa-rotate"></i> Flip</div>
+                        </div>
+                        <div class="flip-card-back dark bg-slate-800 p-8 rounded-2xl border border-ntu-gold/50" style="border-radius: 16px;">
+                             <h4 class="text-ntu-gold font-bold mb-2">You build the meaning.</h4>
+                             <p class="text-slate-400 text-sm">You own: Validating truth, Connecting ideas, Authorial voice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: The Tool (High Fidelity Flip) -->
+    <div class="slide bg-slate-50 p-0 grid grid-cols-12">
+        <div class="col-span-4 bg-white p-12 flex flex-col justify-center border-r border-slate-200 z-10">
+            <h2 class="text-ntu-blue font-serif text-4xl font-bold mb-6">The Tool:<br>Pedagogical Prompt Engineering Tool</h2>
+            <p class="text-slate-600 text-lg mb-8">A web-based pedagogical interface that guides students through Kuhlthau's stages.</p>
+            <div class="space-y-4">
+                <div class="flex items-center gap-4"><div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-face-smile"></i></div><span class="font-bold text-slate-700">Emotional Check-ins</span></div>
+                <div class="flex items-center gap-4"><div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-pen-ruler"></i></div><span class="font-bold text-slate-700">Prompt Scaffolding</span></div>
+                <div class="flex items-center gap-4"><div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div><span class="font-bold text-slate-700">Pedagogical Guardrails</span></div>
+            </div>
+             <div class="mt-12 text-sm text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-hand-pointer animate-bounce"></i> Click the interface to see how it works
+            </div>
+        </div>
+        
+        <div class="col-span-8 bg-slate-100 flex items-center justify-center p-12 relative overflow-hidden">
+             <div class="absolute inset-0 pattern-grid opacity-50"></div>
+             
+             <!-- FLIP INTERFACE WRAPPER -->
+             <div class="flip-card w-full max-w-3xl" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    
+                    <!-- Front: Mockup -->
+                    <div class="flip-card-front bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden p-0 block">
+                        <div class="bg-slate-900 text-white p-4 flex items-center justify-between">
+                            <div class="flex gap-2"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+                            <div class="text-xs font-mono opacity-50">Pedagogical Prompt Engineering Tool</div>
+                        </div>
+                        <div class="p-8 bg-white">
+                            <div class="flex gap-4 mb-8">
+                                <div class="flex-1 p-4 bg-slate-50 border-2 border-ntu-blue rounded-lg">
+                                    <div class="text-xs font-bold text-ntu-blue uppercase">Current Phase</div>
+                                    <div class="font-bold text-xl">Exploration</div>
+                                </div>
+                                <div class="flex-1 p-4 bg-red-50 border border-red-200 rounded-lg">
+                                    <div class="text-xs font-bold text-red-600 uppercase">The Dip Alert</div>
+                                    <div class="text-sm">"I'm overwhelmed by conflicting theories."</div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="h-10 bg-slate-100 rounded w-full border border-slate-200 flex items-center px-3 text-sm text-slate-400">Role: Environmental Science Tutor...</div>
+                                <div class="h-10 bg-slate-100 rounded w-full border border-slate-200 flex items-center px-3 text-sm text-slate-400">Task: Explain "Urban Heat Island" effect...</div>
+                                <div class="h-24 bg-slate-50 rounded w-full border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400 text-center p-4">Constraint: Do not draft the paragraph. Break down the cause-and-effect logic step-by-step.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back: X-Ray Vision -->
+                    <div class="flip-card-back bg-ntu-blue text-white rounded-xl shadow-2xl border-2 border-ntu-gold p-8 block overflow-hidden">
+                         <h3 class="text-ntu-gold text-2xl font-bold mb-6"><i class="fa-solid fa-microchip"></i> Under the Hood</h3>
+                         <div class="grid grid-cols-2 gap-8 h-full">
+                             <div>
+                                 <h4 class="font-bold text-white mb-2 border-b border-white/20 pb-1">Logic Layer</h4>
+                                 <p class="text-sm text-slate-300 mb-4">Maps User Feeling to ISP Stage.</p>
+                             </div>
+                             <div class="bg-white/10 p-4 rounded-lg border border-white/10 font-mono text-xs text-green-300">
+                                 if (stage === "Exploration") {<br>
+                                 &nbsp;&nbsp;advice = "The Dip Alert";<br>
+                                 &nbsp;&nbsp;constraint = "No writing";<br>
+                                 }
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: RTCC Framework (Flip Cards) -->
+    <div class="slide p-16 bg-white">
+        <div class="text-center mb-12 flex justify-between items-end px-4">
+             <div class="text-left">
+                <h2 class="text-ntu-blue font-serif text-4xl font-bold">The Grammar of Control: RTCC</h2>
+                <p class="text-slate-500 mt-2">Transforming "Magic Button" thinking into Engineering.</p>
+             </div>
+             <span class="text-sm text-slate-500 flex items-center gap-2"><i class="fa-solid fa-hand-pointer animate-bounce"></i> Flip for examples</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-6 h-[450px]">
+            <!-- Role -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-blue-50 border-blue-100 hover:shadow-lg card-content">
+                        <div class="text-5xl mb-4 text-blue-300">R</div>
+                        <h3 class="text-xl font-bold text-blue-900">Role</h3>
+                        <p class="text-sm text-blue-800/70 mb-4">The Persona Layer</p>
+                        <p class="text-slate-600 text-sm"><strong>Definition:</strong> Defines who is answering. Filters information through a specific lens (e.g., Skeptic vs. Historian).</p>
+                        <div class="mt-auto text-right text-blue-600 font-bold text-xs">Examples <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flip-card-back bg-white border-2 border-blue-200 card-content">
+                        <strong class="text-blue-800 block mb-2">Example Templates</strong>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="italic">"Act as a rigorous peer reviewer for a top-tier journal in [Field]..."</li>
+                            <li class="italic">"Act as a cynical [Stakeholder] evaluating this proposal..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task -->
+             <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-teal-50 border-teal-100 hover:shadow-lg card-content">
+                        <div class="text-5xl mb-4 text-teal-300">T</div>
+                        <h3 class="text-xl font-bold text-teal-900">Task</h3>
+                        <p class="text-sm text-teal-800/70 mb-4">The Unblocking Layer</p>
+                        <p class="text-slate-600 text-sm"><strong>Definition:</strong> Defines the cognitive operation. Use the AI to decode complexity, not to do the thinking.</p>
+                        <div class="mt-auto text-right text-teal-600 font-bold text-xs">Examples <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flip-card-back bg-white border-2 border-teal-200 card-content">
+                         <strong class="text-teal-800 block mb-2">Example Templates</strong>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="italic">"Dismantle [Complex Theory] into its 3 core axioms..."</li>
+                            <li class="italic">"Explain the precise relationship between [A] and [B]..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context -->
+             <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-purple-50 border-purple-100 hover:shadow-lg card-content">
+                        <div class="text-5xl mb-4 text-purple-300">C</div>
+                        <h3 class="text-xl font-bold text-purple-900">Context</h3>
+                        <p class="text-sm text-purple-800/70 mb-4">The Calibration Layer</p>
+                        <p class="text-slate-600 text-sm"><strong>Definition:</strong> Define the boundary conditions. The AI defaults to 'generic internet average'; force it to specific academic standards.</p>
+                        <div class="mt-auto text-right text-purple-600 font-bold text-xs">Examples <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flip-card-back bg-white border-2 border-purple-200 card-content">
+                        <strong class="text-purple-800 block mb-2">Example Templates</strong>
+                         <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="italic">"I am a [Year] student in [Major]. Focus on advanced nuances..."</li>
+                            <li class="italic">"This is for an Oral Defense. Focus on spoken rhetoric..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constraint -->
+             <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-red-50 border-red-100 hover:shadow-lg relative overflow-hidden card-content">
+                        <div class="absolute top-0 right-0 bg-ntu-red text-white text-xs px-2 py-1 rounded-bl-lg">CRITICAL</div>
+                        <div class="text-5xl mb-4 text-red-300">C</div>
+                        <h3 class="text-xl font-bold text-red-900">Constraint</h3>
+                        <p class="text-sm text-red-800/70 mb-4">The Pedagogy Layer</p>
+                        <p class="text-slate-600 text-sm"><strong>Definition:</strong> Guardrails to prevent the AI from doing the thinking. Explicitly block synthesis.</p>
+                        <div class="mt-auto text-right text-red-600 font-bold text-xs">Examples <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flip-card-back bg-white border-2 border-red-200 card-content">
+                        <strong class="text-red-800 block mb-2">Example Templates</strong>
+                         <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="italic">"Do not synthesize these articles. Summarize individually..."</li>
+                            <li class="italic">"Do not give me the answer. Ask me a guiding question..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: 90 Min Plan -->
+    <div class="slide p-16 bg-slate-50">
+        <h2 class="text-ntu-blue font-serif text-4xl font-bold mb-12 text-center">90-Minute Workshop Flow</h2>
+        <div class="relative flex justify-between items-center px-10">
+            <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-0"></div>
+            <div class="relative z-10 bg-white p-6 rounded-xl border-2 border-ntu-blue w-48 text-center shadow-lg">
+                <div class="font-bold text-ntu-red mb-1">15 Mins</div>
+                <h4 class="font-bold text-lg">The Hook</h4>
+                <p class="text-xs text-slate-500 mt-2">Pitfalls Discussion</p>
+            </div>
+            <div class="relative z-10 bg-white p-6 rounded-xl border-2 border-ntu-blue w-48 text-center shadow-lg">
+                <div class="font-bold text-ntu-red mb-1">15 Mins</div>
+                <h4 class="font-bold text-lg">Emotions</h4>
+                <p class="text-xs text-slate-500 mt-2">ISP Model & The "Dip"</p>
+            </div>
+            <div class="relative z-10 bg-white p-6 rounded-xl border-2 border-ntu-blue w-48 text-center shadow-lg">
+                <div class="font-bold text-ntu-red mb-1">15 Mins</div>
+                <h4 class="font-bold text-lg">Theory</h4>
+                <p class="text-xs text-slate-500 mt-2">RTCC Framework</p>
+            </div>
+            <div class="relative z-10 bg-ntu-blue text-white p-6 rounded-xl border-2 border-ntu-blue w-48 text-center shadow-lg transform scale-110">
+                <div class="font-bold text-ntu-gold mb-1">30 Mins</div>
+                <h4 class="font-bold text-lg">Practice</h4>
+                <p class="text-xs text-slate-300 mt-2">Scenario Challenges</p>
+            </div>
+            <div class="relative z-10 bg-white p-6 rounded-xl border-2 border-ntu-blue w-48 text-center shadow-lg">
+                <div class="font-bold text-ntu-red mb-1">15 Mins</div>
+                <h4 class="font-bold text-lg">Closing</h4>
+                <p class="text-xs text-slate-500 mt-2">Triangulation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Closing -->
+    <div class="slide bg-white flex flex-col items-center justify-center text-center relative">
+        <div class="absolute bottom-0 w-full h-2 bg-gradient-to-r from-ntu-blue via-ntu-red to-ntu-gold"></div>
+        <h1 class="text-6xl font-serif font-bold text-ntu-blue mb-8">Next Steps</h1>
+        <div class="max-w-3xl space-y-6">
+            <div class="p-6 bg-slate-50 rounded-xl border border-slate-200">
+                <p class="text-2xl text-slate-700 font-light">
+                    "No matter how advanced AI gets, using it to circumvent the struggle of making meaning is counterproductive."
+                </p>
+            </div>
+            <button class="mt-8 bg-ntu-red text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg flex items-center gap-3 mx-auto hover:bg-red-700 transition-colors">
+                <i class="fa-solid fa-rocket"></i> Launch the Pedagogical Prompt Engineering Tool
+            </button>
+        </div>
+
+        <!-- REFERENCES SECTION -->
+        <div class="mt-12 text-xs text-slate-400 max-w-4xl text-center">
+             <h4 class="font-bold uppercase tracking-wider mb-2 text-center text-slate-500">References</h4>
+             <ul class="list-none space-y-1 text-left">
+                <li>Google Gemini. (2025). Used as a collaborative tool for ideation, lesson planning, and code generation.</li>
+                <li>Kuhlthau, C. C., Caspari, A. K., & Maniotes, L. K. (2015). <em>Guided inquiry: Learning in the 21st century</em> (2nd ed.). Libraries Unlimited.</li>
+                <li>Nanyang Technological University. (n.d.). <em>Digital literacy framework: DC4 AI literacy</em>.</li>
+                <li>TaoPrompt. (2025). <em>Multi-layer prompt design: Emulating human expertise in AI – RTC-C framework (basis for RTCC model)</em>. Retrieved from https://blog.taoprompt.com/multi-layer-prompt-design-emulating-human-expertise-in-ai#heading-4-technical-deep-dive-rtc-c-template</li>
+             </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
